@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAZEKA</title>
+<style>
+body{margin:0;background:#000;color:#00ff41;font-family:monospace;padding:0}
+canvas{position:fixed;top:0;left:0;z-index:0}
+.wrap{position:relative;z-index:1;padding:16px;max-width:520px;margin:auto}
+.logo{text-align:center}
+.logo h1{font-size:32px;text-shadow:0 0 25px #00ff41;letter-spacing:2px}
+.term{background:linear-gradient(145deg, rgba(0,30,0,.95), rgba(0,10,0,.95));border:1px solid #00ff41;border-radius:20px;padding:20px;box-shadow:0 0 40px rgba(0,255,65,0.25)}
+input{width:100%;padding:18px;background:#000;border:2px solid #00ff41;border-radius:16px;color:#00ff41;font-size:17px;text-align:center;box-shadow:0 0 20px rgba(0,255,65,0.3);box-sizing:border-box}
+input:focus{outline:none;box-shadow:0 0 35px #00ff41}
+.btn{width:100%;padding:16px;border:1px solid #00ff41;background:linear-gradient(90deg,#00ff41,#00cc33);color:#000;font-weight:900;font-size:16px;border-radius:14px;margin-top:12px;box-shadow:0 0 25px rgba(0,255,65,0.4)}
+.btn2{background:#000;color:#00ff41}
+.card{background:linear-gradient(145deg, rgba(0,30,0,.95), rgba(0,10,0,.95));border:1px solid #00ff41;border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 0 25px rgba(0,255,65,0.15)}
+.link{display:flex;justify-content:space-between;align-items:center;background:#000;border:1px solid #00ff41;padding:14px 12px;border-radius:12px;margin:8px 0;color:#00ff41;text-decoration:none;direction:ltr;font-size:13px;word-break:break-all;box-shadow:0 0 12px rgba(0,255,65,0.15)}
+.link:hover{background:#001a00;box-shadow:0 0 20px #00ff41}
+</style></head>
+<body><canvas id="c"></canvas><div class="wrap"><div class="logo"><h1>⚡ MAZEKA OSINT ⚡</h1></div>
+<div class="term"><input id="v" placeholder="abdomazeka20@gmail.com"><button class="btn" onclick="go('phone')">[+] HACK PHONE 📱</button><button class="btn btn2" onclick="go('email')">[+] HACK EMAIL ✉️</button></div><div id="out"></div></div>
+<script>
+let cv=document.getElementById('c');let ctx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;let cols=Math.floor(cv.width/16);let drops=Array(cols).fill(1);
+function draw(){ctx.fillStyle='rgba(0,0,0,0.08)';ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle='#00ff41';ctx.font='14px monospace';for(let i=0;i<drops.length;i++){let t=String.fromCharCode(33+Math.random()*90);ctx.fillText(t,i*16,drops[i]*16);if(drops[i]*16>cv.height&&Math.random()>0.975)drops[i]=0;drops[i]++;}requestAnimationFrame(draw)}draw();
+async function go(t){let v=document.getElementById('v').value.trim();document.getElementById('out').innerHTML='<div class="card">[+] SCANNING...</div>';let r=await fetch('/api/'+t+'/'+encodeURIComponent(v));let d=await r.json();
+let h=`<div class="card"><center><h2 style="margin:0">${d.email||d.number}</h2><p>${d.carrier||d.domain||''} | ${d.country||''}<br>${d.holehe_note||''}</p></center></div>`;
+if(d.profiles){h+=`<div class="card">[+] MY PAGES - PRESS TO OPEN</div>`;d.profiles.forEach(p=>{h+=`<a class="link" href="${p.url}" target="_blank"><span>${p.name}</span> >>></a>`});}
+if(d.posts){h+=`<div class="card">[+] MY POSTS - PRESS TO OPEN POST</div>`;d.posts.forEach(p=>{h+=`<a class="link" href="${p.url}" target="_blank"><span>${p.name}</span> >>></a>`});}
+if(d.epieos_link)h+=`<a class="link" href="${d.epieos_link}" target="_blank"><span>⭐ EPIEOS</span> >>></a>`;
+if(d.delete_links){h+=`<div class="card" style="border-color:#ff004c">[X] DELETE</div>`;for(let k in d.delete_links){h+=`<a class="link" style="border-color:#ff004c" href="${d.delete_links[k]}" target="_blank"><span>🗑️ DELETE ${k.toUpperCase()}</span> >>></a>`;}}
+document.getElementById('out').innerHTML=h;}
+</script></body></html>
